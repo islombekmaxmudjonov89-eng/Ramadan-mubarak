@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramadan Mubarak 2026</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #020d18;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* MARKAZDAGI KATTA MASJID FONI */
+        .mosque-center {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1542668595-bbbb3f95246b?q=80&w=1470&auto=format&fit=crop') no-repeat center center;
+            background-size: cover;
+            opacity: 0.35;
+            filter: brightness(0.6) blur(1px); 
+            z-index: 0;
+        }
+
+        /* MILTILLOVCHI YULDUZLAR */
+        .stars-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* KONTENT KONTEYNERI */
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 380px;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 { 
+            color: #f1c40f; 
+            margin: 0; 
+            font-size: 30px; 
+            text-shadow: 0 0 15px rgba(241, 196, 15, 0.6);
+            letter-spacing: 1px;
+        }
+
+        .timer-display { 
+            font-size: 36px; 
+            font-weight: bold; 
+            color: #f1c40f; 
+            margin: 10px 0; 
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .times-grid { display: flex; justify-content: space-around; margin-top: 15px; }
+        .time-item { 
+            background: rgba(241, 196, 15, 0.1); 
+            padding: 15px; 
+            border-radius: 15px; 
+            width: 42%; 
+            border: 1px solid rgba(241, 196, 15, 0.2);
+        }
+        .time-item b { display: block; margin-bottom: 5px; color: #f1c40f; font-size: 14px; text-transform: uppercase; }
+        .time-value { font-size: 24px; font-weight: bold; }
+
+        .dua-section { font-size: 14px; font-style: italic; line-height: 1.6; color: #ecf0f1; text-align: left; }
+
+        .moon {
+            position: absolute; top: 25px; right: 25px;
+            width: 50px; height: 50px; background: #f1c40f;
+            border-radius: 50%; box-shadow: 0 0 25px #f1c40f;
+            z-index: 1;
+        }
+        .moon::after {
+            content: ''; position: absolute; top: -5px; left: 15px;
+            width: 50px; height: 50px; background: #020d18; border-radius: 50%;
+        }
+
+        /* SALYUT VAQTIDA CHIQADIGAN TABRIK (YANGI) */
+        #ramadan-boom {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 100;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .boom-text {
+            font-size: 45px;
+            font-weight: bold;
+            color: #f1c40f;
+            text-shadow: 0 0 30px #f1c40f;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="ramadan-boom">
+        <div class="boom-text">[RAMADAN MUBARAK]</div>
+        <p style="font-size: 20px; margin-top: 20px;">Muborak oy keldi! 🥹</p>
+        <button onclick="document.getElementById('ramadan-boom').style.display='none'" 
+                style="margin-top:30px; padding:12px 30px; border-radius:15px; border:none; background:#f1c40f; color:black; font-weight:bold; cursor:pointer;">
+            Omin
+        </button>
+    </div>
+
+    <div class="mosque-center"></div>
+    <div class="stars-container" id="stars"></div>
+    <div class="moon"></div>
+
+    <div class="container">
+        <div class="card">
+            <h1>🌙 Ramadan Mubarak</h1>
+            <p style="opacity: 0.8; margin: 8px 0; font-size: 16px;">Sabr va taqvo oyi</p>
+        </div>
+
+        <div class="card">
+            <div style="font-size: 14px; opacity: 0.7; text-transform: uppercase; letter-spacing: 1px;">Ramazongacha qoldi:</div>
+            <div class="timer-display" id="countdown">00:00:00:00</div>
+        </div>
+
+        <div class="card">
+            <div class="times-grid">
+                <div class="time-item">
+                    <b>Saharlik</b>
+                    <span class="time-value">05:42</span>
+                </div>
+                <div class="time-item">
+                    <b>Iftor</b>
+                    <span class="time-value">18:05</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="dua-section">
+                <b style="color: #f1c40f;">Niyat (Og'iz yopish):</b><br>
+                "Navaytu an asuma sovma shahri ramazona minal fajri ilal mag'ribi, xolisan lillahi ta'ala."
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const starsBox = document.getElementById('stars');
+        for (let i = 0; i < 80; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 2.5 + 'px';
+            star.style.width = star.style.height = size;
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.setProperty('--duration', Math.random() * 3 + 2 + 's');
+            starsBox.appendChild(star);
+        }
+
+        const targetDate = new Date('February 18, 2026 00:00:00').getTime();
+        let isCelebrated = false;
+
+        // SALYUT OTISH FUNKSIYASI (YANGI)
+        function startFireworks() {
+            var end = Date.now() + (15 * 1000); // 15 soniya davom etadi
+            var colors = ['#f1c40f', '#ffffff', '#e67e22'];
+
+            (function frame() {
+              confetti({
+                particleCount: 3,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0 },
+                colors: colors
+              });
+              confetti({
+                particleCount: 3,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1 },
+                colors: colors
+              });
+
+              if (Date.now() < end) {
+                requestAnimationFrame(frame);
+              }
+            }());
+        }
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const gap = targetDate - now;
+
+            // VAQT TUGAGANDA (YANGI QISMI)
+            if (gap <= 0) {
+                document.getElementById('countdown').innerText = "Ramadan is here!";
+                if (!isCelebrated) {
+                    isCelebrated = true;
+                    document.getElementById('ramadan-boom').style.display = 'flex';
+                    startFireworks(); // SALYUT BO'M!
+                }
+                return;
+            }
+
+            const d = Math.floor(gap / (1000 * 60 * 60 * 24));
+            const h = Math.floor((gap % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((gap % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((gap % (1000 * 60)) / 1000);
+
+            document.getElementById('countdown').innerText = 
+                `${d}k ${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
